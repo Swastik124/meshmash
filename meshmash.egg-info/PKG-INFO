@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: meshmash
-Version: 0.1.0
-Summary: Passive-first website functionality mapper for penetration testers
-Requires-Python: >=3.10
-Description-Content-Type: text/markdown
-Requires-Dist: playwright>=1.48
