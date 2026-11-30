@@ -16,6 +16,9 @@ def main() -> int:
     parser.add_argument("--cookie")
     parser.add_argument("--header", action="append", default=[], help="Header in Name: Value format")
     parser.add_argument("--block", action="append", default=[], help="Additional dangerous click text")
+    parser.add_argument("--import-har", action="append", default=[], help="Merge a HAR file")
+    parser.add_argument("--import-katana", action="append", default=[], help="Merge Katana URLs or JSON-lines")
+    parser.add_argument("--import-proxy-json", action="append", default=[], help="Merge Burp or ZAP proxy JSON")
     parser.add_argument("--out", default="map.json")
     args = parser.parse_args()
 
@@ -26,7 +29,10 @@ def main() -> int:
         name, value = item.split(":", 1)
         headers[name.strip()] = value.strip()
 
-    from .collector import CrawlConfig, collect
+    from .collector import (
+        CrawlConfig, collect, import_har, import_katana,
+        import_proxy_json, merge_imported_nodes,
+    )
     from .classifier import classify_tree
     from .viewer import export_html, export_json, export_markdown
 
@@ -41,6 +47,13 @@ def main() -> int:
     except Exception as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+
+    for har_path in args.import_har:
+        tree = merge_imported_nodes(tree, import_har(har_path))
+    for katana_path in args.import_katana:
+        tree = merge_imported_nodes(tree, import_katana(katana_path))
+    for proxy_path in args.import_proxy_json:
+        tree = merge_imported_nodes(tree, import_proxy_json(proxy_path))
 
     tree = classify_tree(tree)
     base = args.out.rsplit(".", 1)[0]
