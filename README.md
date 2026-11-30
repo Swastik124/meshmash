@@ -41,6 +41,29 @@ python -m pip install pytest
 python -m pytest
 ```
 
-## Limitations and ethics
+## Limitations
 
-Rules do not infer custom application logic. The mapper records observations, not vulnerabilities. Destructive actions are not submitted; form submission and login automation are not performed by default.
+- Classification is rule-based and may miss custom application logic or false-positive unusual labels.
+- Block lists reduce risk but cannot prove an action is safe; review the scope and target before crawling.
+- Dynamic applications can require manual authentication, session cookies, or route-specific setup.
+- Single-page applications depend on observable network and DOM changes.
+- Browser interaction is passive-first and does not submit forms or perform login automation by default.
+- Imported traffic is filtered to configured domains, but data quality depends on the HAR, Katana, Burp, or ZAP export.
+- This tool records observations and evidence; it does not perform vulnerability validation or exploitation.
+
+## Future work
+
+- AI-generated node descriptions
+- AI-based clustering
+- Smart form filling
+- Business-logic flow detection
+- Guest/user/admin role comparison
+- Native Burp extension UI and traffic integration
+- Browser extension collection
+- Pentest report export
+- Map change tracking
+- OpenAPI/Swagger and documentation ingestion
+
+## Ethics
+
+Use meshmash only on systems you own or have explicit written authorization to test. Configure domains, depth, rate limits, maximum pages, and block lists before running it.

@@ -29,3 +29,22 @@ def test_merge_existing_and_imported_nodes():
 
     existing = result["children"][0]
     assert existing["evidence"]["sources"] == ["HAR"]
+
+
+def test_import_id_is_stable(tmp_path):
+    har = tmp_path / "traffic.har"
+    har.write_text('{"log":{"entries":[{"request":{"method":"GET","url":"https://example.test/api","headers":[]}}]}}', encoding="utf-8")
+
+    first = import_har(har)[0]["id"]
+    second = import_har(har)[0]["id"]
+
+    assert first == second
+
+
+def test_import_filters_out_of_scope(tmp_path):
+    har = tmp_path / "traffic.har"
+    har.write_text('{"log":{"entries":[{"request":{"url":"https://outside.test/api"}},{"request":{"url":"https://example.test/api"}}]}}', encoding="utf-8")
+
+    nodes = import_har(har, {"example.test"})
+
+    assert [node["url"] for node in nodes] == ["https://example.test/api"]

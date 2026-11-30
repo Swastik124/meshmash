@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -7,8 +8,9 @@ from urllib.parse import urlparse
 
 def _node_for_url(url: str, source: str) -> dict:
     parsed = urlparse(url)
+    digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
     return {
-        "id": f"imported-{abs(hash(url))}",
+        "id": f"imported-{digest}",
         "type": "page",
         "label": parsed.path or url,
         "url": url,
@@ -20,13 +22,15 @@ def _node_for_url(url: str, source: str) -> dict:
     }
 
 
-def import_har(path: str | Path) -> list[dict]:
+def import_har(path: str | Path, allowed_domains: set[str] | None = None) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     nodes: dict[str, dict] = {}
     for entry in data.get("log", {}).get("entries", []):
         request = entry.get("request", {})
         url = request.get("url")
         if not url:
+            continue
+        if allowed_domains and (urlparse(url).hostname or "") not in allowed_domains:
             continue
         node = nodes.setdefault(url, _node_for_url(url, "HAR"))
         evidence = node["evidence"]
@@ -38,7 +42,7 @@ def import_har(path: str | Path) -> list[dict]:
     return list(nodes.values())
 
 
-def import_katana(path: str | Path) -> list[dict]:
+def import_katana(path: str | Path, allowed_domains: set[str] | None = None) -> list[dict]:
     nodes: dict[str, dict] = {}
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -50,12 +54,12 @@ def import_katana(path: str | Path) -> list[dict]:
             url = item.get("url") or item.get("endpoint") or item.get("request", {}).get("endpoint")
         except json.JSONDecodeError:
             pass
-        if url:
+        if url and (not allowed_domains or (urlparse(url).hostname or "") in allowed_domains):
             nodes.setdefault(url, _node_for_url(url, "Katana"))
     return list(nodes.values())
 
 
-def import_proxy_json(path: str | Path) -> list[dict]:
+def import_proxy_json(path: str | Path, allowed_domains: set[str] | None = None) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     entries = data if isinstance(data, list) else data.get("requests") or data.get("site") or []
     nodes: dict[str, dict] = {}
@@ -64,6 +68,8 @@ def import_proxy_json(path: str | Path) -> list[dict]:
             continue
         url = item.get("url") or item.get("uri") or item.get("host")
         if not url:
+            continue
+        if allowed_domains and (urlparse(url).hostname or "") not in allowed_domains:
             continue
         node = nodes.setdefault(url, _node_for_url(url, "Proxy export"))
         node["evidence"].setdefault("requests", []).append(item)
