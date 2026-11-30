@@ -31,7 +31,8 @@ def collect(config: CrawlConfig) -> dict:
         raise RuntimeError("Playwright is not installed") from exc
 
     root_url = config.url
-    allowed = set(config.allowed_domains or [_domain(root_url)])
+    allowed = set(config.allowed_domains)
+    allowed.add(_domain(root_url))
     queue = deque([(root_url, 0)])
     visited: set[str] = set()
     children: list[dict] = []

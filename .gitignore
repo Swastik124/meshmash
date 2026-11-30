@@ -5,6 +5,9 @@ __pycache__/
 venv/
 .pytest_cache/
 *.log
+map.json
+map.html
+map.md
 samples/*.json
 samples/*.html
 samples/*.md
