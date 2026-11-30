@@ -16,23 +16,35 @@ playwright install chromium
 ## Usage
 
 ```powershell
-meshmash https://example.test --depth 3 --domain example.test --out map.json
+meshmash https://example.test --depth 3 --max-pages 200 --domain example.test --out results/map.json
 ```
 
 Use only against systems you own or have written permission to test. The CLI exports:
 
 - `map.json` - classified node tree
-- `map.html` - standalone D3 mind map
+- `map.html` - self-contained offline HTML mind map with D3 embedded
 - `map.md` - Markdown outline
+
+`--out` accepts a JSON filename or a base path. For example, `--out results/site` writes `results/site.json`, `results/site.html`, and `results/site.md`.
+
+## Sample
+
+`samples/local-test.*` contains a map generated from a local-only fixture with a CSS-hidden menu, account routes, a login form, and a blocked sign-out link. Its host is anonymized as `example.test`; it is not a map of a live third-party site.
 
 ## Scope controls
 
 - `--domain` may be repeated to allow additional domains
 - `--depth` limits crawl depth
+- `--max-pages` limits the total number of pages visited (default: 500)
 - `--rate-limit` controls delay between page visits
 - `--cookie "name=value; name2=value2"` adds a session cookie
 - `--header "Name: Value"` may be repeated
 - `--block` adds dangerous click labels to the built-in block list
+- `--import-har traffic.har` merges in-scope request URLs from a HAR export
+- `--import-katana katana.txt` merges in-scope URLs or JSON-lines from Katana
+- `--import-proxy-json proxy.json` merges in-scope requests from supported Burp/ZAP JSON exports
+
+Imported records are restricted to the target host plus explicitly allowed `--domain` values. Pagination parameters such as `page`, `offset`, and `start` are normalized to prevent unbounded crawl variants.
 
 ## Testing
 

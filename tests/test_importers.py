@@ -48,3 +48,13 @@ def test_import_filters_out_of_scope(tmp_path):
     nodes = import_har(har, {"example.test"})
 
     assert [node["url"] for node in nodes] == ["https://example.test/api"]
+
+
+def test_imported_pages_are_grouped_by_path():
+    tree = {"id": "site-root", "type": "site", "url": "https://example.test", "children": []}
+    imported = [{"id": "api-users", "type": "page", "url": "https://example.test/api/v1/users", "children": [], "evidence": {}}]
+
+    result = merge_imported_nodes(tree, imported)
+
+    assert result["children"][0]["label"] == "api"
+    assert result["children"][0]["children"][0]["label"] == "v1"

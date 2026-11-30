@@ -40,7 +40,7 @@ def main() -> int:
     config = CrawlConfig(
         url=args.url, depth=args.depth, allowed_domains=args.domains,
         rate_limit=args.rate_limit, timeout=args.timeout, cookie=args.cookie,
-        header=headers, block_list=["delete", "logout", "pay", "submit order", "purchase", "checkout"] + args.block,
+        header=headers, block_list=["delete", "logout", "log out", "sign out", "pay", "submit order", "purchase", "checkout", "destroy"] + args.block,
         max_pages=args.max_pages,
     )
 

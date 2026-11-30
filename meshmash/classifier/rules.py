@@ -90,8 +90,8 @@ def _has_word(text: str, word: str) -> bool:
 
 
 def classify(node: dict) -> dict:
-    tags: list[str] = []
-    reasons: list[str] = []
+    tags: list[str] = list(node.get("tags", []))
+    reasons: list[str] = list(node.get("reason", []))
 
     def add(tag: str, reason: str) -> None:
         if tag not in tags:

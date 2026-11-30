@@ -73,3 +73,14 @@ def test_generic_text_does_not_false_positive_search():
     result = classify_tree(tree)
 
     assert "search" not in result["tags"]
+
+
+    def test_classification_preserves_collector_safety_tags():
+        tree = {"id": "blocked", "type": "menu_item", "label": "Sign out", "url": "/logout",
+            "tags": ["blocked action"], "reason": ["Not followed by safety policy"], "children": [], "evidence": {}}
+
+        result = classify_tree(tree)
+
+        assert "blocked action" in result["tags"]
+        assert "logout" in result["tags"]
+        assert "Not followed by safety policy" in result["reason"]

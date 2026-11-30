@@ -16,6 +16,9 @@ meshmash = "meshmash.cli:main"
 [tool.setuptools.packages.find]
 include = ["meshmash*"]
 
+[tool.setuptools.package-data]
+meshmash = ["assets/*.js", "assets/*.txt"]
+
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]

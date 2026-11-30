@@ -1,121 +1,163 @@
 {
   "id": "site-root",
   "type": "site",
-  "label": "http://127.0.0.1:8765/local-test.html",
-  "url": "http://127.0.0.1:8765/local-test.html",
+  "label": "https://example.test/fixture.html",
+  "url": "https://example.test/fixture.html",
   "tags": [],
   "reason": [],
   "children": [
     {
-      "id": "page-1",
-      "type": "page",
-      "label": "meshmash local test",
-      "url": "http://127.0.0.1:8765/local-test.html",
-      "tags": [
-        "login"
-      ],
-      "reason": [
-        "Form contains a password field"
-      ],
+      "id": "area-9c877398a052e122",
+      "type": "area",
+      "label": "fixture.html",
+      "url": "https://example.test/fixture.html",
+      "tags": [],
+      "reason": [],
       "children": [
         {
-          "id": "link-1",
-          "type": "menu_item",
-          "label": "Profile",
-          "url": "http://127.0.0.1:8765/profile",
-          "tags": [
-            "user account"
-          ],
-          "reason": [
-            "Label or path contains account terminology"
-          ],
-          "children": [],
-          "evidence": {
-            "link": "http://127.0.0.1:8765/profile"
-          },
-          "action": {
-            "type": "navigate",
-            "target": "http://127.0.0.1:8765/profile"
-          }
-        },
-        {
-          "id": "link-2",
-          "type": "menu_item",
-          "label": "API users",
-          "url": "http://127.0.0.1:8765/api/users?id=1",
-          "tags": [
-            "API",
-            "interesting parameter"
-          ],
-          "reason": [
-            "Path contains an API endpoint pattern",
-            "URL parameter 'id' may warrant manual testing"
-          ],
-          "children": [],
-          "evidence": {
-            "link": "http://127.0.0.1:8765/api/users?id=1"
-          },
-          "action": {
-            "type": "navigate",
-            "target": "http://127.0.0.1:8765/api/users?id=1"
-          }
-        },
-        {
-          "id": "link-3",
-          "type": "menu_item",
-          "label": "Upload",
-          "url": "http://127.0.0.1:8765/upload",
-          "tags": [
-            "file upload"
-          ],
-          "reason": [
-            "Accepts a file input or its path/label contains upload"
-          ],
-          "children": [],
-          "evidence": {
-            "link": "http://127.0.0.1:8765/upload"
-          },
-          "action": {
-            "type": "navigate",
-            "target": "http://127.0.0.1:8765/upload"
-          }
-        },
-        {
-          "id": "link-4",
-          "type": "menu_item",
-          "label": "Admin dashboard",
-          "url": "http://127.0.0.1:8765/admin/dashboard",
-          "tags": [
-            "admin area"
-          ],
-          "reason": [
-            "Path or label contains admin"
-          ],
-          "children": [],
-          "evidence": {
-            "link": "http://127.0.0.1:8765/admin/dashboard"
-          },
-          "action": {
-            "type": "navigate",
-            "target": "http://127.0.0.1:8765/admin/dashboard"
-          }
-        },
-        {
-          "id": "form-5",
-          "type": "form",
-          "label": "http://127.0.0.1:8765/login",
-          "url": "http://127.0.0.1:8765/login",
+          "id": "page-5fee8265b32ff72b",
+          "type": "page",
+          "label": "Local Demo Portal",
+          "url": "https://example.test/fixture.html",
           "tags": [
             "login"
           ],
           "reason": [
-            "Form contains a password field"
+            "Evidence contains a password field"
           ],
-          "children": [],
+          "children": [
+            {
+              "id": "form-cb7f3bf823e3061c",
+              "type": "form",
+              "label": "https://example.test/login",
+              "url": "https://example.test/login",
+              "tags": [
+                "login"
+              ],
+              "reason": [
+                "Evidence contains a password field"
+              ],
+              "children": [],
+              "evidence": {
+                "forms": [
+                  {
+                    "action": "https://example.test/login",
+                    "method": "post",
+                    "fields": [
+                      {
+                        "name": "username",
+                        "type": "text",
+                        "password": false,
+                        "file": false
+                      },
+                      {
+                        "name": "password",
+                        "type": "password",
+                        "password": true,
+                        "file": false
+                      }
+                    ],
+                    "csrf": false
+                  }
+                ]
+              },
+              "action": {
+                "type": "open_form",
+                "target": "https://example.test/login"
+              }
+            },
+            {
+              "id": "menu-028cfa76a60ff218",
+              "type": "menu",
+              "label": "Menu",
+              "url": "https://example.test/fixture.html",
+              "tags": [],
+              "reason": [],
+              "children": [
+                {
+                  "id": "revealed-30328b5dc5c37c17",
+                  "type": "menu_item",
+                  "label": "Profile",
+                  "url": "https://example.test/account/profile",
+                  "tags": [
+                    "user account"
+                  ],
+                  "reason": [
+                    "Label or path contains profile"
+                  ],
+                  "children": [],
+                  "evidence": {
+                    "revealed_by": "Menu",
+                    "href": "https://example.test/account/profile",
+                    "followed": true
+                  },
+                  "action": {
+                    "type": "navigate",
+                    "target": "https://example.test/account/profile"
+                  }
+                },
+                {
+                  "id": "revealed-4f4301dd7c1b4080",
+                  "type": "menu_item",
+                  "label": "Settings",
+                  "url": "https://example.test/account/settings",
+                  "tags": [
+                    "user account"
+                  ],
+                  "reason": [
+                    "Label or path contains account"
+                  ],
+                  "children": [],
+                  "evidence": {
+                    "revealed_by": "Menu",
+                    "href": "https://example.test/account/settings",
+                    "followed": true
+                  },
+                  "action": {
+                    "type": "navigate",
+                    "target": "https://example.test/account/settings"
+                  }
+                },
+                {
+                  "id": "revealed-2bab1d075cb79467",
+                  "type": "menu_item",
+                  "label": "Sign out",
+                  "url": "https://example.test/logout",
+                  "tags": [
+                    "blocked action",
+                    "logout"
+                  ],
+                  "reason": [
+                    "Not followed because it matches the safety block list",
+                    "Label or path indicates logout"
+                  ],
+                  "children": [],
+                  "evidence": {
+                    "revealed_by": "Menu",
+                    "href": "https://example.test/logout",
+                    "followed": false
+                  },
+                  "action": {
+                    "type": "not_followed",
+                    "target": "https://example.test/logout"
+                  }
+                }
+              ],
+              "evidence": {
+                "network_requests": [],
+                "aria_expanded": "true"
+              },
+              "action": {
+                "type": "open_menu",
+                "target": "https://example.test/fixture.html"
+              }
+            }
+          ],
           "evidence": {
+            "status": 200,
             "forms": [
               {
-                "action": "http://127.0.0.1:8765/login",
+                "action": "https://example.test/login",
                 "method": "post",
                 "fields": [
                   {
@@ -133,153 +175,194 @@
                 ],
                 "csrf": false
               }
+            ],
+            "inputs": [
+              {
+                "text": "Menu",
+                "tag": "button",
+                "ariaExpanded": "false",
+                "ariaHasPopup": null
+              },
+              {
+                "text": "Products",
+                "tag": "a",
+                "ariaExpanded": null,
+                "ariaHasPopup": null
+              }
+            ],
+            "links": [
+              {
+                "label": "Profile",
+                "url": "https://example.test/account/profile",
+                "followed": true
+              },
+              {
+                "label": "Settings",
+                "url": "https://example.test/account/settings",
+                "followed": true
+              },
+              {
+                "label": "Products",
+                "url": "https://example.test/products",
+                "followed": true
+              }
+            ],
+            "network_requests": [
+              "https://example.test/fixture.html"
+            ],
+            "scripts": [
+              "\n    document.querySelector('#menu-toggle').addEventListener('click', event => {\n      const nav = document.querySelector('#menu-items');\n      nav.classList.toggle('open');\n      event.currentTarget.setAttribute('aria-expanded', nav.classList.contains('open'));\n    });\n  "
             ]
           },
           "action": {
-            "type": "open_form",
-            "target": "http://127.0.0.1:8765/login"
+            "type": "navigate",
+            "target": "https://example.test/fixture.html"
           }
         }
       ],
       "evidence": {
-        "status": 200,
-        "forms": [
-          {
-            "action": "http://127.0.0.1:8765/login",
-            "method": "post",
-            "fields": [
-              {
-                "name": "username",
-                "type": "text",
-                "password": false,
-                "file": false
-              },
-              {
-                "name": "password",
-                "type": "password",
-                "password": true,
-                "file": false
-              }
-            ],
-            "csrf": false
-          }
-        ],
-        "inputs": [
-          {
-            "text": "Main menu",
-            "role": null,
-            "tag": "button"
-          }
-        ],
-        "network_requests": [
-          "http://127.0.0.1:8765/local-test.html"
-        ]
-      },
-      "action": {
-        "type": "navigate",
-        "target": "http://127.0.0.1:8765/local-test.html"
+        "path": "/fixture.html"
       }
     },
     {
-      "id": "page-2",
-      "type": "page",
-      "label": "Error response",
-      "url": "http://127.0.0.1:8765/profile",
+      "id": "area-7c790fbb47135072",
+      "type": "area",
+      "label": "account",
+      "url": "https://example.test/account",
       "tags": [
         "user account"
       ],
       "reason": [
-        "Label or path contains account terminology"
+        "Label or path contains account"
       ],
-      "children": [],
+      "children": [
+        {
+          "id": "area-19434dc5aa6cf4a5",
+          "type": "area",
+          "label": "profile",
+          "url": "https://example.test/account/profile",
+          "tags": [
+            "user account"
+          ],
+          "reason": [
+            "Label or path contains profile"
+          ],
+          "children": [
+            {
+              "id": "page-fb215974752163c6",
+              "type": "page",
+              "label": "Error response",
+              "url": "https://example.test/account/profile",
+              "tags": [
+                "user account"
+              ],
+              "reason": [
+                "Label or path contains profile"
+              ],
+              "children": [],
+              "evidence": {
+                "status": 404,
+                "forms": [],
+                "inputs": [],
+                "links": [],
+                "network_requests": [
+                  "https://example.test/account/profile"
+                ],
+                "scripts": []
+              },
+              "action": {
+                "type": "navigate",
+                "target": "https://example.test/account/profile"
+              }
+            }
+          ],
+          "evidence": {
+            "path": "/account/profile"
+          }
+        },
+        {
+          "id": "area-322e7afd0ee684eb",
+          "type": "area",
+          "label": "settings",
+          "url": "https://example.test/account/settings",
+          "tags": [
+            "user account"
+          ],
+          "reason": [
+            "Label or path contains account"
+          ],
+          "children": [
+            {
+              "id": "page-7e78b9a733b47150",
+              "type": "page",
+              "label": "Error response",
+              "url": "https://example.test/account/settings",
+              "tags": [
+                "user account"
+              ],
+              "reason": [
+                "Label or path contains account"
+              ],
+              "children": [],
+              "evidence": {
+                "status": 404,
+                "forms": [],
+                "inputs": [],
+                "links": [],
+                "network_requests": [
+                  "https://example.test/account/settings"
+                ],
+                "scripts": []
+              },
+              "action": {
+                "type": "navigate",
+                "target": "https://example.test/account/settings"
+              }
+            }
+          ],
+          "evidence": {
+            "path": "/account/settings"
+          }
+        }
+      ],
       "evidence": {
-        "status": 404,
-        "forms": [],
-        "inputs": [],
-        "network_requests": [
-          "http://127.0.0.1:8765/profile"
-        ]
-      },
-      "action": {
-        "type": "navigate",
-        "target": "http://127.0.0.1:8765/profile"
+        "path": "/account"
       }
     },
     {
-      "id": "page-3",
-      "type": "page",
-      "label": "Error response",
-      "url": "http://127.0.0.1:8765/api/users?id=1",
-      "tags": [
-        "API",
-        "interesting parameter"
+      "id": "area-e57e621da0fdb233",
+      "type": "area",
+      "label": "products",
+      "url": "https://example.test/products",
+      "tags": [],
+      "reason": [],
+      "children": [
+        {
+          "id": "page-f80e5b2b789f5823",
+          "type": "page",
+          "label": "Error response",
+          "url": "https://example.test/products",
+          "tags": [],
+          "reason": [],
+          "children": [],
+          "evidence": {
+            "status": 404,
+            "forms": [],
+            "inputs": [],
+            "links": [],
+            "network_requests": [
+              "https://example.test/products"
+            ],
+            "scripts": []
+          },
+          "action": {
+            "type": "navigate",
+            "target": "https://example.test/products"
+          }
+        }
       ],
-      "reason": [
-        "Path contains an API endpoint pattern",
-        "URL parameter 'id' may warrant manual testing"
-      ],
-      "children": [],
       "evidence": {
-        "status": 404,
-        "forms": [],
-        "inputs": [],
-        "network_requests": [
-          "http://127.0.0.1:8765/api/users?id=1"
-        ]
-      },
-      "action": {
-        "type": "navigate",
-        "target": "http://127.0.0.1:8765/api/users?id=1"
-      }
-    },
-    {
-      "id": "page-4",
-      "type": "page",
-      "label": "Error response",
-      "url": "http://127.0.0.1:8765/upload",
-      "tags": [
-        "file upload"
-      ],
-      "reason": [
-        "Accepts a file input or its path/label contains upload"
-      ],
-      "children": [],
-      "evidence": {
-        "status": 404,
-        "forms": [],
-        "inputs": [],
-        "network_requests": [
-          "http://127.0.0.1:8765/upload"
-        ]
-      },
-      "action": {
-        "type": "navigate",
-        "target": "http://127.0.0.1:8765/upload"
-      }
-    },
-    {
-      "id": "page-5",
-      "type": "page",
-      "label": "Error response",
-      "url": "http://127.0.0.1:8765/admin/dashboard",
-      "tags": [
-        "admin area"
-      ],
-      "reason": [
-        "Path or label contains admin"
-      ],
-      "children": [],
-      "evidence": {
-        "status": 404,
-        "forms": [],
-        "inputs": [],
-        "network_requests": [
-          "http://127.0.0.1:8765/admin/dashboard"
-        ]
-      },
-      "action": {
-        "type": "navigate",
-        "target": "http://127.0.0.1:8765/admin/dashboard"
+        "path": "/products"
       }
     }
   ],
@@ -287,10 +370,11 @@
     "allowed_domains": [
       "127.0.0.1"
     ],
-    "depth": 1
+    "depth": 1,
+    "max_pages": 20
   },
   "action": {
     "type": "navigate",
-    "target": "http://127.0.0.1:8765/local-test.html"
+    "target": "https://example.test/fixture.html"
   }
 }

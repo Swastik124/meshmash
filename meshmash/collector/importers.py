@@ -77,6 +77,8 @@ def import_proxy_json(path: str | Path, allowed_domains: set[str] | None = None)
 
 
 def merge_imported_nodes(tree: dict, imported: list[dict]) -> dict:
+    from .crawler import _add_page_by_path
+
     existing = {}
 
     def walk(node: dict) -> None:
@@ -99,5 +101,7 @@ def merge_imported_nodes(tree: dict, imported: list[dict]) -> dict:
                 elif isinstance(value, list):
                     evidence.setdefault(key, []).extend(value)
         else:
-            tree.setdefault("children", []).append(node)
+            tree.setdefault("children", [])
+            _add_page_by_path(tree, node)
+            existing[url] = node
     return tree

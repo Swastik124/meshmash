@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
 .venv/
 venv/
 .pytest_cache/
@@ -8,10 +9,3 @@ venv/
 map.json
 map.html
 map.md
-# Generated sample exports are intentionally reviewable. Keep real samples here; ignore temporary local output elsewhere.
-samples/*.json
-samples/*.html
-samples/*.md
-!samples/local-test.json
-!samples/local-test.html
-!samples/local-test.md
