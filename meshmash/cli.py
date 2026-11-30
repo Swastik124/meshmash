@@ -8,7 +8,8 @@ import sys
 def main() -> int:
     parser = argparse.ArgumentParser(prog="meshmash", description="Map web application functionality")
     parser.add_argument("url", help="Target URL (only run on systems you own or are authorised to test)")
-    parser.add_argument("--depth", type=int, default=3)
+    parser.add_argument("--depth", type=int, default=3,
+                        help="Link hops from the start page (0 = start page only)")
     parser.add_argument("--domain", action="append", dest="domains", default=[])
     parser.add_argument("--rate-limit", type=float, default=0.5, help="Seconds between page visits")
     parser.add_argument("--timeout", type=int, default=20)

@@ -98,12 +98,15 @@ def collect(config: CrawlConfig) -> dict:
             """)
 
             node_children: list[dict] = []
+            seen_urls: set[str] = set()
             for link in page_data.get("links", []):
                 href = link.get("href")
-                if href and _domain(href) in allowed:
+                label = (link.get("text") or href).strip()
+                if href and _domain(href) in allowed and href not in seen_urls:
+                    seen_urls.add(href)
                     node_children.append({
                         "id": f"link-{len(node_children)+1}", "type": "menu_item",
-                        "label": link.get("text") or href, "url": href,
+                        "label": label, "url": href,
                         "tags": [], "reason": [], "children": [],
                         "evidence": {"link": href}, "action": {"type": "navigate", "target": href},
                     })
@@ -151,7 +154,10 @@ def collect(config: CrawlConfig) -> dict:
                     except Exception:
                         continue
 
-                    new_links = [href for href in after["links"] if href not in before["links"]]
+                    new_links = list(dict.fromkeys(
+                        href for href in after["links"]
+                        if href not in before["links"]
+                    ))
                     changed = after["forms"] != before["forms"] or after["dialogs"] != before["dialogs"] or new_links
                     if changed:
                         click_children = [{
