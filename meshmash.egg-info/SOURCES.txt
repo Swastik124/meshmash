@@ -1,0 +1,11 @@
+pyproject.toml
+meshmash/__init__.py
+meshmash.egg-info/PKG-INFO
+meshmash.egg-info/SOURCES.txt
+meshmash.egg-info/dependency_links.txt
+meshmash.egg-info/entry_points.txt
+meshmash.egg-info/requires.txt
+meshmash.egg-info/top_level.txt
+meshmash/classifier/__init__.py
+meshmash/collector/__init__.py
+meshmash/viewer/__init__.py

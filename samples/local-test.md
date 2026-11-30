@@ -1,0 +1,11 @@
+- http://127.0.0.1:8765/local-test.html
+  - meshmash local test [login]
+    - Profile [user account]
+    - API users [API, interesting parameter]
+    - Upload [file upload]
+    - Admin dashboard [admin area]
+    - http://127.0.0.1:8765/login [login]
+  - Error response [user account]
+  - Error response [API, interesting parameter]
+  - Error response [file upload]
+  - Error response [admin area]

@@ -1,0 +1,2 @@
+[console_scripts]
+meshmash = meshmash.cli:main

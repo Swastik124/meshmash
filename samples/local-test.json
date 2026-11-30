@@ -1,0 +1,296 @@
+{
+  "id": "site-root",
+  "type": "site",
+  "label": "http://127.0.0.1:8765/local-test.html",
+  "url": "http://127.0.0.1:8765/local-test.html",
+  "tags": [],
+  "reason": [],
+  "children": [
+    {
+      "id": "page-1",
+      "type": "page",
+      "label": "meshmash local test",
+      "url": "http://127.0.0.1:8765/local-test.html",
+      "tags": [
+        "login"
+      ],
+      "reason": [
+        "Form contains a password field"
+      ],
+      "children": [
+        {
+          "id": "link-1",
+          "type": "menu_item",
+          "label": "Profile",
+          "url": "http://127.0.0.1:8765/profile",
+          "tags": [
+            "user account"
+          ],
+          "reason": [
+            "Label or path contains account terminology"
+          ],
+          "children": [],
+          "evidence": {
+            "link": "http://127.0.0.1:8765/profile"
+          },
+          "action": {
+            "type": "navigate",
+            "target": "http://127.0.0.1:8765/profile"
+          }
+        },
+        {
+          "id": "link-2",
+          "type": "menu_item",
+          "label": "API users",
+          "url": "http://127.0.0.1:8765/api/users?id=1",
+          "tags": [
+            "API",
+            "interesting parameter"
+          ],
+          "reason": [
+            "Path contains an API endpoint pattern",
+            "URL parameter 'id' may warrant manual testing"
+          ],
+          "children": [],
+          "evidence": {
+            "link": "http://127.0.0.1:8765/api/users?id=1"
+          },
+          "action": {
+            "type": "navigate",
+            "target": "http://127.0.0.1:8765/api/users?id=1"
+          }
+        },
+        {
+          "id": "link-3",
+          "type": "menu_item",
+          "label": "Upload",
+          "url": "http://127.0.0.1:8765/upload",
+          "tags": [
+            "file upload"
+          ],
+          "reason": [
+            "Accepts a file input or its path/label contains upload"
+          ],
+          "children": [],
+          "evidence": {
+            "link": "http://127.0.0.1:8765/upload"
+          },
+          "action": {
+            "type": "navigate",
+            "target": "http://127.0.0.1:8765/upload"
+          }
+        },
+        {
+          "id": "link-4",
+          "type": "menu_item",
+          "label": "Admin dashboard",
+          "url": "http://127.0.0.1:8765/admin/dashboard",
+          "tags": [
+            "admin area"
+          ],
+          "reason": [
+            "Path or label contains admin"
+          ],
+          "children": [],
+          "evidence": {
+            "link": "http://127.0.0.1:8765/admin/dashboard"
+          },
+          "action": {
+            "type": "navigate",
+            "target": "http://127.0.0.1:8765/admin/dashboard"
+          }
+        },
+        {
+          "id": "form-5",
+          "type": "form",
+          "label": "http://127.0.0.1:8765/login",
+          "url": "http://127.0.0.1:8765/login",
+          "tags": [
+            "login"
+          ],
+          "reason": [
+            "Form contains a password field"
+          ],
+          "children": [],
+          "evidence": {
+            "forms": [
+              {
+                "action": "http://127.0.0.1:8765/login",
+                "method": "post",
+                "fields": [
+                  {
+                    "name": "username",
+                    "type": "text",
+                    "password": false,
+                    "file": false
+                  },
+                  {
+                    "name": "password",
+                    "type": "password",
+                    "password": true,
+                    "file": false
+                  }
+                ],
+                "csrf": false
+              }
+            ]
+          },
+          "action": {
+            "type": "open_form",
+            "target": "http://127.0.0.1:8765/login"
+          }
+        }
+      ],
+      "evidence": {
+        "status": 200,
+        "forms": [
+          {
+            "action": "http://127.0.0.1:8765/login",
+            "method": "post",
+            "fields": [
+              {
+                "name": "username",
+                "type": "text",
+                "password": false,
+                "file": false
+              },
+              {
+                "name": "password",
+                "type": "password",
+                "password": true,
+                "file": false
+              }
+            ],
+            "csrf": false
+          }
+        ],
+        "inputs": [
+          {
+            "text": "Main menu",
+            "role": null,
+            "tag": "button"
+          }
+        ],
+        "network_requests": [
+          "http://127.0.0.1:8765/local-test.html"
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "target": "http://127.0.0.1:8765/local-test.html"
+      }
+    },
+    {
+      "id": "page-2",
+      "type": "page",
+      "label": "Error response",
+      "url": "http://127.0.0.1:8765/profile",
+      "tags": [
+        "user account"
+      ],
+      "reason": [
+        "Label or path contains account terminology"
+      ],
+      "children": [],
+      "evidence": {
+        "status": 404,
+        "forms": [],
+        "inputs": [],
+        "network_requests": [
+          "http://127.0.0.1:8765/profile"
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "target": "http://127.0.0.1:8765/profile"
+      }
+    },
+    {
+      "id": "page-3",
+      "type": "page",
+      "label": "Error response",
+      "url": "http://127.0.0.1:8765/api/users?id=1",
+      "tags": [
+        "API",
+        "interesting parameter"
+      ],
+      "reason": [
+        "Path contains an API endpoint pattern",
+        "URL parameter 'id' may warrant manual testing"
+      ],
+      "children": [],
+      "evidence": {
+        "status": 404,
+        "forms": [],
+        "inputs": [],
+        "network_requests": [
+          "http://127.0.0.1:8765/api/users?id=1"
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "target": "http://127.0.0.1:8765/api/users?id=1"
+      }
+    },
+    {
+      "id": "page-4",
+      "type": "page",
+      "label": "Error response",
+      "url": "http://127.0.0.1:8765/upload",
+      "tags": [
+        "file upload"
+      ],
+      "reason": [
+        "Accepts a file input or its path/label contains upload"
+      ],
+      "children": [],
+      "evidence": {
+        "status": 404,
+        "forms": [],
+        "inputs": [],
+        "network_requests": [
+          "http://127.0.0.1:8765/upload"
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "target": "http://127.0.0.1:8765/upload"
+      }
+    },
+    {
+      "id": "page-5",
+      "type": "page",
+      "label": "Error response",
+      "url": "http://127.0.0.1:8765/admin/dashboard",
+      "tags": [
+        "admin area"
+      ],
+      "reason": [
+        "Path or label contains admin"
+      ],
+      "children": [],
+      "evidence": {
+        "status": 404,
+        "forms": [],
+        "inputs": [],
+        "network_requests": [
+          "http://127.0.0.1:8765/admin/dashboard"
+        ]
+      },
+      "action": {
+        "type": "navigate",
+        "target": "http://127.0.0.1:8765/admin/dashboard"
+      }
+    }
+  ],
+  "evidence": {
+    "allowed_domains": [
+      "127.0.0.1"
+    ],
+    "depth": 1
+  },
+  "action": {
+    "type": "navigate",
+    "target": "http://127.0.0.1:8765/local-test.html"
+  }
+}
